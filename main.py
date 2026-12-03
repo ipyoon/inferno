@@ -1,6 +1,8 @@
 from cmu_graphics import *
 import math
 
+#AI data center simulation game; resource management and optimization :)
+
 # ==================== SETTINGS ====================
 
 WINDOW_W, WINDOW_H = 800, 600
@@ -20,7 +22,39 @@ SERVER_TOP = 'lightGray'
 SERVER_LEFT = 'gray'
 SERVER_RIGHT = 'darkGray'
 HOVER_COLOR = 'gold'
+PADDING = 12
+CARD_W, CARD_H = 155, 44
+CARD_GAP = 8
+BAR_W, BAR_H = 44, 6
+TITLE_SIZE = 16
+TEXT_SIZE = 12
+BOTTOM_H = 44
 
+CARD_COLOR = 'steelBlue'
+BAR_BACKGROUND = 'dimGray'
+BAR_FILL = 'lightGreen'
+TEXT_COLOR = 'white'
+
+POLICIES = ['Manual', 'FCFS', 'SJF', 'EDF']
+ACTIVE_COLOR = 'steelBlue'
+INACTIVE_COLOR = 'dimGray'
+
+SERVER_DATA = [
+    (1, 1, 80, 10),
+    (2, 2, 24, 5),
+    (3, 1, 48, 8)
+]
+
+REQUEST_DATA = [
+    (1, 12, 20, 0, 5),
+    (2, 16, 30, 1, 8),
+    (3, 8, 10, 2, 6),
+    (4, 24, 40, 3, 10),
+    (5, 40, 25, 4, 12),
+    (6, 16, 20, 4, 9),
+    (7, 8, 15, 5, 11),
+    (8, 32, 35, 5, 14)
+]
 
 # ==================== CLASSES ====================
 
@@ -65,6 +99,7 @@ class Simulation:
         self.future = requests[:]
         self.incoming = []
         self.finished = []
+        self.policy = 'Manual'
 
 
 # ==================== SIMULATION ====================
@@ -77,6 +112,9 @@ def moveArrived(sim):
 
 
 def assign(sim, request, server):
+    if request not in sim.incoming:
+        return False
+
     if request.memory > server.capacity:
         return False
 
@@ -111,10 +149,72 @@ def step(sim, dt):
     sim.time += dt
     moveArrived(sim)
 
+    if sim.policy != 'Manual':
+        autoPlace(sim)
+
     for server in sim.servers:
         advanceRunning(server, sim, dt)
         startWaiting(server)
 
+def lateCount(sim):
+    total = 0
+    for request in sim.finished:
+        if request.isLate():
+            total += 1
+    return total
+
+def isFinished(sim):
+    if sim.future or sim.incoming:
+        return False
+
+    for server in sim.servers:
+        if server.waiting or server.running:
+            return False
+
+    return True
+
+
+# scheduling
+
+def fcfsKey(request):
+    return request.arrival
+
+def sjfKey(request):
+    return request.work
+
+def edfKey(request):
+    return request.deadline
+
+def pickNext(sim):
+    if not sim.incoming:
+        return None
+
+    if sim.policy == 'FCFS':
+        return min(sim.incoming, key=fcfsKey)
+
+    if sim.policy == 'SJF':
+        return min(sim.incoming, key=sjfKey)
+
+    if sim.policy == 'EDF':
+        return min(sim.incoming, key=edfKey)
+
+    return None
+
+def autoPlace(sim):
+    request = pickNext(sim)
+
+    if request == None:
+        return
+
+    best = None
+
+    for server in sim.servers:
+        if server.capacity >= request.memory:
+            if best == None or server.freeMemory() > best.freeMemory():
+                best = server
+
+    if best != None:
+        assign(sim, request, best)
 
 # ==================== GRAPHICS ====================
 
@@ -160,38 +260,150 @@ def drawServer(server):
     drawPolygon(*L, *B, *b, *l, fill=SERVER_LEFT)
     drawPolygon(*R, *B, *b, *r, fill=SERVER_RIGHT)
     drawPolygon(*T, *R, *B, *L, fill=SERVER_TOP)
+    drawMemory(server)
 
+
+def drawMemory(server):
+    height = server.capacity * SERVER_SCALE
+    x, y = toScreen(server.col, server.row, height)
+    y -= TILE_H / 2
+
+    used = server.usedMemory()
+    fraction = used / server.capacity
+
+    drawBar(x - BAR_W/2, y, BAR_W, fraction)
+    drawLabel(f'{used}/{server.capacity} GB',
+              x, y - TEXT_SIZE, fill=TEXT_COLOR,
+              size=TEXT_SIZE)
+
+def drawBar(x, y, width, fraction):
+    drawRect(x, y, width, BAR_H, fill=BAR_BACKGROUND)
+
+    if fraction > 0:
+        drawRect(x, y, width * fraction, BAR_H, fill=BAR_FILL)
 
 def serverDepth(server):
     return server.col + server.row
 
+def serverAt(app, x, y):
+    servers = sorted(app.sim.servers, key=serverDepth, reverse=True)
+
+    for server in servers:
+        sx, sy = toScreen(server.col, server.row)
+        height = server.capacity * SERVER_SCALE
+
+        w = TILE_W * (0.5 - SERVER_INSET)
+        h = TILE_H * (0.5 - SERVER_INSET)
+
+        if sx-w <= x <= sx+w and sy-height-h <= y <= sy+h:
+            return server
+
+    return None
+
+def cardY(index):
+    return TITLE_SIZE * 2 + PADDING + index * (CARD_H + CARD_GAP)
 
 def drawWorld(app):
     drawFloor(app)
     for server in sorted(app.sim.servers, key=serverDepth):
         drawServer(server)
 
+def drawCard(request, x, y):
+    drawRect(x, y, CARD_W, CARD_H, fill=CARD_COLOR)
+
+    drawLabel(f'R{request.rid}: {request.memory} GB',
+              x + CARD_W/2, y + CARD_H/3,
+              fill=TEXT_COLOR, bold=True)
+
+    drawLabel(f'Deadline: {request.deadline}s',
+              x + CARD_W/2, y + CARD_H*2/3,
+              fill=TEXT_COLOR, size=TEXT_SIZE)
+
+def drawIncoming(app):
+    drawLabel('INCOMING', PADDING, PADDING,
+              align='left-top', fill=TEXT_COLOR,
+              size=TITLE_SIZE)
+
+    for i, request in enumerate(app.sim.incoming):
+        if cardY(i) + CARD_H > app.height - BOTTOM_H:
+            break
+
+        if request != app.dragged:
+            drawCard(request, PADDING, cardY(i))
+
+def drawStatus(app):
+    sim = app.sim
+    x = app.width - CARD_W - PADDING
+    y = PADDING
+
+    drawLabel(f'Time: {sim.time:.1f}s', x, y,
+              fill=TEXT_COLOR, align='left-top')
+
+    y += TITLE_SIZE * 2
+
+    for server in sim.servers:
+        if y + TITLE_SIZE * 2 > app.height - BOTTOM_H:
+            break
+
+        drawLabel(f'GPU {server.capacity} GB', x, y,
+                  fill=TEXT_COLOR, align='left-top', bold=True)
+        y += TITLE_SIZE
+
+        drawLabel(f'Waiting: {len(server.waiting)}', x, y,
+                  fill=TEXT_COLOR, align='left-top')
+        y += TITLE_SIZE
+
+        for request in server.running:
+            if y + TITLE_SIZE * 2 > app.height - BOTTOM_H:
+                break
+
+            drawLabel(f'R{request.rid}: {request.progress:.0%}',
+                      x, y, fill=TEXT_COLOR, align='left-top')
+            y += TITLE_SIZE
+
+            drawBar(x, y, CARD_W, request.progress)
+            y += BAR_H + PADDING
+
+        y += PADDING
+
+def drawPolicies(app):
+    w = app.width / len(POLICIES)
+    y = app.height - BOTTOM_H
+
+    for i, policy in enumerate(POLICIES):
+        color = INACTIVE_COLOR
+
+        if app.sim.policy == policy:
+            color = ACTIVE_COLOR
+
+        drawRect(i*w, y, w, BOTTOM_H,
+                 fill=color, border=BACKGROUND)
+
+        drawLabel(f'{i}: {policy}', i*w + w/2,
+                  y + BOTTOM_H/2, fill=TEXT_COLOR)
 
 # ==================== EVENT HANDLERS ====================
 
 def onAppStart(app):
     app.hoverTile = None
+    app.dragged = None
+    app.dragX = 0
+    app.dragY = 0
+    app.paused = True
+    app.ended = False
     app.stepsPerSecond = STEPS_PER_SECOND
 
-    # Temporary level data
-    servers = [
-        Server(1, 1, 80, 10),
-        Server(2, 2, 24, 5),
-        Server(3, 1, 48, 8)
-    ]
+    servers = []
+    requests = []
 
-    requests = [
-        Request(1, 12, 20, 0, 5),
-        Request(2, 16, 30, 1, 8),
-        Request(3, 8, 10, 2, 6)
-    ]
+    for data in SERVER_DATA:
+        servers.append(Server(*data))
+
+    for data in REQUEST_DATA:
+        requests.append(Request(*data))
 
     app.sim = Simulation(servers, requests)
+    moveArrived(app.sim)
 
 
 def onMouseMove(app, mouseX, mouseY):
@@ -203,13 +415,95 @@ def onMouseMove(app, mouseX, mouseY):
         app.hoverTile = None
 
 
-def onStep(app):
-    step(app.sim, 1 / app.stepsPerSecond)
+def onMousePress(app, mouseX, mouseY):
+    if app.ended:
+        return
 
+    if app.height - BOTTOM_H <= mouseY < app.height:
+        if 0 <= mouseX < app.width:
+            w = app.width / len(POLICIES)
+            app.sim.policy = POLICIES[int(mouseX / w)]
+            app.dragged = None
+        return
+
+    if app.sim.policy != 'Manual':
+        return
+
+    for i, request in enumerate(app.sim.incoming):
+        y = cardY(i)
+
+        if y + CARD_H > app.height - BOTTOM_H:
+            break
+
+        if (PADDING <= mouseX <= PADDING + CARD_W and
+            y <= mouseY <= y + CARD_H):
+
+            app.dragged = request
+            app.dragX = mouseX
+            app.dragY = mouseY
+            break
+
+def onMouseDrag(app, mouseX, mouseY):
+    if app.dragged != None:
+        app.dragX = mouseX
+        app.dragY = mouseY
+
+def onMouseRelease(app, mouseX, mouseY):
+    if app.dragged != None:
+        server = serverAt(app, mouseX, mouseY)
+
+        if server != None:
+            assign(app.sim, app.dragged, server)
+
+        app.dragged = None
+
+def onKeyPress(app, key):
+    if key == 'r':
+        onAppStart(app)
+
+    elif key == 'space':
+        app.paused = not app.paused
+
+    elif key in ['0', '1', '2', '3']:
+        app.sim.policy = POLICIES[int(key)]
+        app.dragged = None
+        
+def onStep(app):
+    if not app.paused and not app.ended:
+        step(app.sim, 1 / app.stepsPerSecond)
+
+        if isFinished(app.sim):
+            app.ended = True
 
 def redrawAll(app):
     drawRect(0, 0, app.width, app.height, fill=BACKGROUND)
+
     drawWorld(app)
+    drawIncoming(app)
+    drawStatus(app)
+    drawPolicies(app)
+
+    finished = len(app.sim.finished)
+    late = lateCount(app.sim)
+
+    drawLabel(f'Finished: {finished} | Late: {late}',
+              app.width/2, PADDING,
+              fill=TEXT_COLOR, size=TITLE_SIZE)
+
+    if app.ended:
+        message = 'Shift complete! Press R to restart'
+    elif app.paused:
+        message = 'Paused - Press SPACE to start'
+    else:
+        message = 'SPACE: Pause | R: Restart'
+
+    drawLabel(message, app.width/2,
+              app.height-BOTTOM_H-PADDING,
+              fill=TEXT_COLOR)
+
+    if app.dragged != None:
+        drawCard(app.dragged, app.dragX-CARD_W/2,
+                 app.dragY-CARD_H/2)
 
 
 runApp(width=WINDOW_W, height=WINDOW_H)
