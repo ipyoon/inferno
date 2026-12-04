@@ -156,6 +156,8 @@ def onStep(app):
     if app.screen == 'run' and app.ended and app.clock - app.endAt > 0.8:  # wait 0.8 seconds before the results screen
         app.screen = 'report'
 
+    # exempt code
+    # ai generated
     removeOldEffects(app)
     for i in range(min(len(sim.incoming), MAX_CARDS)):  # slide each card toward its spot in the list
         request = sim.incoming[i]
