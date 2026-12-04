@@ -1,5 +1,3 @@
-#No need to edit this file, it just reduces the repository size by excluding cmu_graphics and other large files that TAs won't need to run your project
-
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
