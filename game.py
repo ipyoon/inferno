@@ -84,6 +84,7 @@ def reportButtons(app):
     return buttons
 
 
+# exempt code
 # co-written with ai
 def endlessData():
     rng = random.Random(112)
@@ -246,6 +247,7 @@ def finishLevel(app):
     app.best[app.level] = max(app.best[app.level], stars)
 
 
+# exempt code
 # co-written with ai
 def finishEndless(app):
     sim = app.sim
@@ -344,6 +346,7 @@ def popup(app, x, y, label, color):
     app.popups.append((x, y, label, color, app.clock))
 
 
+# exempt code
 # co-written with ai
 def addSmoke(app, server):
     x, y = toScreen(server.col + random.random() * 0.4 - 0.2,
@@ -351,6 +354,7 @@ def addSmoke(app, server):
     app.smoke.append((x, y, app.clock, random.random() * 12 - 6, random.choice([4, 6, 8])))
 
 
+# exempt code
 # co-written with ai
 def removeOldEffects(app):
     smoke = []

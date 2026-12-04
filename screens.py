@@ -43,6 +43,7 @@ def drawNextCard(app, request, y):  # (request that hasn't arrived yet, top)
     text(f'IN {seconds:.0f}s', x + CARD_W - 10, y + 33, 18, DIM, align='right')
 
 
+# exempt code
 # co-written with ai
 def drawGoal(app):
     target = LEVELS[app.level]['goal']
@@ -70,6 +71,7 @@ def drawGoal(app):
         drawRect(PADDING + 6, 625, (CARD_W - 12) * min(1, progress), 7, fill=GREEN)  # filled part of the goal bar
 
 
+# exempt code
 # co-written with ai
 def drawBottomBar(app):
     drawRect(0, app.height - BOTTOM_H, app.width, BOTTOM_H, fill=CARD_COLOR)  # bar background (left, top, width, height)
@@ -149,6 +151,7 @@ def caption(app):
     return 'RUN', 'Drag jobs onto servers. Power-ups below cost cash.'
 
 
+# exempt code
 # co-written with ai
 def drawTopBar(app):
     sim = app.sim
@@ -217,6 +220,7 @@ def drawCaption(app):
     text(message, x + 94, 608, 18, font=FONT, align='left')  # (text, x, y, font size, font, align)
 
 
+# exempt code
 # co-written with ai
 def drawMap(app):
     drawRect(0, 0, app.width, app.height, fill=BACKGROUND)
