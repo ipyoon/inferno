@@ -4,7 +4,7 @@ INFERNO is a data center simulation game, where players are asked to allocate
 different incoming requests, each with a memory requirement and deadline, 
 to GPUs with limited memory. This is important since AI inference requires 
 computational resources, and a scheduler must decide where and when each 
-request is processed, and in this game, the player takes on the role of the 
+request is processed; in this game, the player takes on the role of the 
 scheduler. In the game, requests finished on time earn cash, while requests 
 that wait too long leave and expire; cash earned can be used to buy items 
 like hints, slow time, etc. To get started, run main.py!
@@ -62,3 +62,11 @@ M            Home
 SPACE        Pause
 H            Hint (levels 1 to 3)
 
+###############################################
+NOTE
+###############################################
+
+FCFS = first come, first served
+SJF = shortest job first
+EDF = earliest deadline first
+Mem-Fit = prioritizes large memory requests
