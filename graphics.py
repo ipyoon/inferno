@@ -57,6 +57,7 @@ def drawButton(x, y, w, h, label, fill=INACTIVE_COLOR, color=TEXT_COLOR,  # (lef
     text(label, x + w / 2, y + h / 2, size, color, font, opacity=opacity)
 
 
+# exempt code
 # co-written with ai
 def drawShape(kind, x, y, size, fill, width=2):  # (job kind, center x, center y, size, fill, border width)
     shape = KIND_SHAPE[kind]
@@ -74,7 +75,8 @@ def drawShape(kind, x, y, size, fill, width=2):  # (job kind, center x, center y
         drawRegularPolygon(x, y, size * 1.15, 6, fill=fill, border=INK, borderWidth=width)  # (center x, center y, radius, number of sides)
 
 
-# co-written with ai
+# exempt code
+# generated with ai
 def serverHeight(server):
     return 36 + server.capacity * SERVER_SCALE  # 36 px base plus more height for more memory
 
@@ -91,7 +93,8 @@ def statusColor(server):
     return DIM
 
 
-# co-written with ai
+# exempt code
+# generated with ai
 def lanePath(server):  # returns (col, row) points: load -> main lane -> server
     if server.row < LANE_ROW:
         end = server.row + 0.5  # stop at the edge of the server tile
@@ -100,14 +103,16 @@ def lanePath(server):  # returns (col, row) points: load -> main lane -> server
     return [INGRESS, (server.col, LANE_ROW), (server.col, end)]
 
 
-# co-written with ai
+# exempt code
+# generated with ai
 def travelTime(server):
     start, corner, end = lanePath(server)
     distance = (corner[0] - start[0]) + abs(end[1] - corner[1])  # tiles along the main lane + tiles toward the server
     return distance / PACKET_SPEED
 
 
-# co-written with ai
+# exempt code
+# generated with ai
 def inFlight(sim, request):
     if request.assignedAt == None:
         return False
@@ -124,6 +129,7 @@ def drawFloor(app):
         drawPolygon(*flat(tileCorners(col, row)), fill=GRAY)
 
 
+# exempt code
 # co-written with ai
 def drawLanes(app):
     lanes = [(INGRESS, (BOARD_COLS - 3, LANE_ROW))]  # (start (col, row), end (col, row)) of the main lane
@@ -148,6 +154,7 @@ def drawLanes(app):
             dash += 24
 
 
+# exempt code
 # co-written with ai
 def drawLoad(app):
     col, row = INGRESS
@@ -160,11 +167,13 @@ def drawLoad(app):
     text('LOAD', x, y, 10, DIM, LABEL_FONT)  # (text, x, y, font size, color, font)
 
 
+# exempt code
 # co-written with ai
 def point(server, dx, dy, z):  # (server, col offset, row offset, height)
     return toScreen(server.col + dx, server.row + dy, z)
 
 
+# exempt code
 # co-written with ai
 def drawServer(app, server):
     name = f'server{server.capacity}'
@@ -191,6 +200,7 @@ def drawServer(app, server):
                     border=YELLOW, borderWidth=2, dashes=(6, 4))  # dashes: 6 px line, 4 px gap
 
 
+# exempt code
 # co-written with ai
 def drawMemory(app, server, number):  # (server, GPU number shown on the label)
     status = statusColor(server)
@@ -218,6 +228,7 @@ def drawMemory(app, server, number):  # (server, GPU number shown on the label)
             drawLine(cx + 12, cy - 12, cx - 12, cy + 12, fill=color, lineWidth=width)  # (x1, y1, x2, y2)
 
 
+# exempt code
 # co-written with ai
 def drawPackets(app):
     sim = app.sim
@@ -236,6 +247,7 @@ def drawPackets(app):
                 drawShape(request.kind, x, y, 5, KIND_COLOR[request.kind], 1)  # (kind, x, y, size, fill, border width)
 
 
+# exempt code
 # co-written with ai
 def drawEffects(app):
     for x, y, born, drift, size in app.smoke:  # (x, y, time made, sideways drift, size)
@@ -260,7 +272,8 @@ def drawEffects(app):
         drawButton(x - w / 2, y - 14, w, 28, message, RED, INK)
 
 
-# ai-assisted implementation based on my design
+# exempt code
+# generated with ai
 def serverDepth(server):
     return server.col + server.row  # bigger = closer to the front
 
@@ -342,6 +355,7 @@ def drawPreview(app):
         text(label, x, y, 24, INK)
 
 
+# exempt code
 # co-written with ai
 def drawPointer(app):
     x = PADDING + CARD_W + 18 + math.sin(app.clock * 8) * 6  # bounces left and right next to the first card
