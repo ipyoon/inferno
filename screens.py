@@ -126,7 +126,7 @@ def caption(app):
 
     if app.level == 0:
         if nothingPlaced(sim):
-            return 'STEP 1', 'Drag the top card onto a server. Time waits for you.'
+            return 'STEP 1', 'Drag the top card onto a server. Time waits until you start.'
         for request in sim.incoming:
             if request.memory > 24:
                 return 'STEP 2', 'Big jobs need big servers. GPU-2 holds 48 GB.'
