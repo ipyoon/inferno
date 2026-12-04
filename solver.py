@@ -5,7 +5,7 @@ from simulation import *
 def planLate(serverData, requestData, plan):
     servers = []
     for data in serverData:
-        servers.append(Server(*data))
+        servers.append(Server(*data)) # * here converts raw data into actual server objects
     requests = []
     for data in requestData[:len(plan)]:
         requests.append(Request(*data))
