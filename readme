@@ -1,12 +1,11 @@
-INFERNO
+*INFERNO*
 
 Every AI response runs on a GPU with limited memory, and something has to
 decide where each request goes. INFERNO puts the player in that role; 
-requests arrive with a memory size and a deadline, and the player drags
+requests arrive with a memory size and a deadline, while the player drags
 each one onto a server. In the game, requests finished on time earn cash, 
-while requests that wait too long leave and expire.
-
-Run main.py. (note: the images folder must stay next to the .py files.)
+while requests that wait too long leave and expire. You can run main.py 
+to run the game.
 
 ###############################################
 Features List
@@ -55,11 +54,11 @@ Features List
 Grading Shortcuts
 ###############################################
 
-These are also listed on the home screen.
-
 1, 2, 3, 4   Jump to that level
+A            Autoplay to the end of the level and show the results
 C            Add $100 to try the power-ups
 R            Restart the level
-M            Home
+M            Level map
 SPACE        Pause
 H            Hint (levels 1 to 3)
+
