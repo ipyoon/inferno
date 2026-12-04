@@ -2,24 +2,28 @@ from simulation import *
 import math
 
 
+# ai-assisted implementation based on my design
 def toScreen(col, row, z=0):
     x = ORIGIN_X + (col - row) * TILE_W / 2
     y = ORIGIN_Y + (col + row) * TILE_H / 2 - z
     return x, y
 
 
+# ai-assisted implementation based on my design
 def toGrid(x, y):
     dx = (x - ORIGIN_X) / TILE_W
     dy = (y - ORIGIN_Y) / TILE_H
     return math.floor(dx + dy + 0.5), math.floor(dy - dx + 0.5)
 
 
+# co-written with ai
 def tileCorners(col, row, z=0, inset=0):
     d = 0.5 - inset
     return [toScreen(col - d, row - d, z), toScreen(col + d, row - d, z),
             toScreen(col + d, row + d, z), toScreen(col - d, row + d, z)]
 
 
+# co-written with ai
 def flat(points):
     result = []
     for x, y in points:
@@ -28,27 +32,32 @@ def flat(points):
     return result
 
 
+# co-written with ai
 def inBox(x, y, left, top, w, h):
     return left <= x <= left + w and top <= y <= top + h
 
 
+# co-written with ai
 def text(label, x, y, size, color=TEXT_COLOR, font=NUM_FONT, align='center',
          opacity=100):
     drawLabel(label, x, y, size=size, fill=color, font=font, align=align,
               bold=font == LABEL_FONT, opacity=opacity)
 
 
+# co-written with ai
 def drawPanel(x, y, w, h, fill, shadow=4, border=INK, opacity=100):
     drawRect(x + shadow, y + shadow, w, h, fill=INK, opacity=opacity)
     drawRect(x, y, w, h, fill=fill, border=border, borderWidth=2, opacity=opacity)
 
 
+# co-written with ai
 def drawButton(x, y, w, h, label, fill=INACTIVE_COLOR, color=TEXT_COLOR,
                size=11, font=LABEL_FONT, opacity=100):
     drawPanel(x, y, w, h, fill, 3, INK, opacity)
     text(label, x + w / 2, y + h / 2, size, color, font, opacity=opacity)
 
 
+# co-written with ai
 def drawShape(kind, x, y, size, fill, width=2):
     shape = KIND_SHAPE[kind]
     if shape == 'circle':
@@ -65,10 +74,12 @@ def drawShape(kind, x, y, size, fill, width=2):
         drawRegularPolygon(x, y, size * 1.15, 6, fill=fill, border=INK, borderWidth=width)
 
 
+# co-written with ai
 def serverHeight(server):
     return 36 + server.capacity * SERVER_SCALE
 
 
+# co-written with ai
 def statusColor(server):
     fraction = server.usedMemory() / server.capacity
     if server.isHot():
@@ -80,6 +91,7 @@ def statusColor(server):
     return DIM
 
 
+# co-written with ai
 def lanePath(server):
     if server.row < LANE_ROW:
         end = server.row + 0.5
@@ -88,18 +100,21 @@ def lanePath(server):
     return [INGRESS, (server.col, LANE_ROW), (server.col, end)]
 
 
+# co-written with ai
 def travelTime(server):
     start, corner, end = lanePath(server)
     distance = (corner[0] - start[0]) + abs(end[1] - corner[1])
     return distance / PACKET_SPEED
 
 
+# co-written with ai
 def inFlight(sim, request):
     if request.assignedAt == None:
         return False
     return sim.time - request.assignedAt < travelTime(request.server)
 
 
+# co-written with ai
 def drawFloor(app):
     middle = (BOARD_COLS - 1) / 2
     x, y = toScreen(middle, middle)
@@ -109,6 +124,7 @@ def drawFloor(app):
         drawPolygon(*flat(tileCorners(col, row)), fill=GRAY)
 
 
+# co-written with ai
 def drawLanes(app):
     lanes = [(INGRESS, (BOARD_COLS - 3, LANE_ROW))]
     for server in app.sim.servers:
@@ -132,6 +148,7 @@ def drawLanes(app):
             dash += 24
 
 
+# co-written with ai
 def drawLoad(app):
     col, row = INGRESS
     x, y = toScreen(col, row)
@@ -143,10 +160,12 @@ def drawLoad(app):
     text('LOAD', x, y, 10, DIM, LABEL_FONT)
 
 
+# co-written with ai
 def point(server, dx, dy, z):
     return toScreen(server.col + dx, server.row + dy, z)
 
 
+# co-written with ai
 def drawServer(app, server):
     name = f'server{server.capacity}'
     if server.isHot() and math.sin(app.clock * 14) > 0:
@@ -172,6 +191,7 @@ def drawServer(app, server):
                     border=YELLOW, borderWidth=2, dashes=(6, 4))
 
 
+# co-written with ai
 def drawMemory(app, server, number):
     status = statusColor(server)
     height = serverHeight(server)
@@ -198,6 +218,7 @@ def drawMemory(app, server, number):
             drawLine(cx + 12, cy - 12, cx - 12, cy + 12, fill=color, lineWidth=width)
 
 
+# co-written with ai
 def drawPackets(app):
     sim = app.sim
     for server in sim.servers:
@@ -215,6 +236,7 @@ def drawPackets(app):
                 drawShape(request.kind, x, y, 5, KIND_COLOR[request.kind], 1)
 
 
+# co-written with ai
 def drawEffects(app):
     for x, y, born, drift, size in app.smoke:
         age = (app.clock - born) / 1.4
@@ -238,10 +260,12 @@ def drawEffects(app):
         drawButton(x - w / 2, y - 14, w, 28, message, RED, INK)
 
 
+# ai-assisted implementation based on my design
 def serverDepth(server):
     return server.col + server.row
 
 
+# co-written with ai
 def serverAt(app, x, y):
     w = TILE_W * (0.5 - SERVER_INSET)
     h = TILE_H * (0.5 - SERVER_INSET)
@@ -252,10 +276,12 @@ def serverAt(app, x, y):
     return None
 
 
+# co-written with ai
 def cardY(index):
     return CARD_TOP + index * (CARD_H + CARD_GAP)
 
 
+# co-written with ai
 def drawWorld(app):
     drawFloor(app)
     drawLanes(app)
@@ -269,6 +295,7 @@ def drawWorld(app):
     drawEffects(app)
 
 
+# co-written with ai
 def drawCard(app, request, x, y, lifted=False):
     color = KIND_COLOR[request.kind]
     if lifted:
@@ -297,6 +324,7 @@ def drawCard(app, request, x, y, lifted=False):
         drawRect(x + 4, y + CARD_H - 6, (CARD_W - 8) * k, 3, fill=color)
 
 
+# co-written with ai
 def drawPreview(app):
     target = serverAt(app, app.dragX, app.dragY)
     for server in app.sim.servers:
@@ -314,6 +342,7 @@ def drawPreview(app):
         text(label, x, y, 24, INK)
 
 
+# co-written with ai
 def drawPointer(app):
     x = PADDING + CARD_W + 18 + math.sin(app.clock * 8) * 6
     y = cardY(0) + CARD_H / 2

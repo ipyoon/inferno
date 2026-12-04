@@ -2,6 +2,7 @@ from game import *
 import math
 
 
+# co-written with ai
 def drawIncoming(app):
     sim = app.sim
     queue = len(sim.incoming)
@@ -30,6 +31,7 @@ def drawIncoming(app):
     drawGoal(app)
 
 
+# co-written with ai
 def drawNextCard(app, request, y):
     x = PADDING
     drawPanel(x, y, CARD_W, CARD_H, BACKGROUND, 2, GRAY)
@@ -41,6 +43,7 @@ def drawNextCard(app, request, y):
     text(f'IN {seconds:.0f}s', x + CARD_W - 10, y + 33, 18, DIM, align='right')
 
 
+# co-written with ai
 def drawGoal(app):
     target = LEVELS[app.level]['goal']
     label = f'GOAL  ${target}'
@@ -67,6 +70,7 @@ def drawGoal(app):
         drawRect(PADDING + 6, 625, (CARD_W - 12) * min(1, progress), 7, fill=GREEN)
 
 
+# co-written with ai
 def drawBottomBar(app):
     drawRect(0, app.height - BOTTOM_H, app.width, BOTTOM_H, fill=CARD_COLOR)
     drawRect(0, app.height - BOTTOM_H - 2, app.width, 3, fill=INK)
@@ -97,6 +101,7 @@ def drawBottomBar(app):
     text(f'${money}', 1110, 697, 24, YELLOW, align='left')
 
 
+# co-written with ai
 def caption(app):
     sim = app.sim
     if app.clock - app.noteAt < 3:
@@ -144,6 +149,7 @@ def caption(app):
     return 'RUN', 'Drag jobs onto servers. Power-ups below cost cash.'
 
 
+# co-written with ai
 def drawTopBar(app):
     sim = app.sim
     drawRect(0, 0, app.width, 56, fill=CARD_COLOR)
@@ -200,6 +206,7 @@ def drawTopBar(app):
     drawButton(1176, 15, 80, 26, 'HOME')
 
 
+# co-written with ai
 def drawCaption(app):
     tag, message = caption(app)
     w = len(message) * 9 + 110
@@ -210,6 +217,7 @@ def drawCaption(app):
     text(message, x + 94, 608, 18, font=FONT, align='left')
 
 
+# co-written with ai
 def drawMap(app):
     drawRect(0, 0, app.width, app.height, fill=BACKGROUND)
     drawLabel('INFERNO', 648, 228, fill=INK, size=120, font=FONT, bold=True)
@@ -245,10 +253,11 @@ def drawMap(app):
     drawShortcuts()
 
 
+# co-written with ai
 def drawShortcuts():
-    shortcuts = [('1-4', 'Jump to a level'), ('C', 'Add $100'), ('R', 'Restart the level'),
+    shortcuts = [('1-4', 'Jump to a level'), ('R', 'Restart the level'),
                  ('M', 'Home'), ('SPACE', 'Pause'), ('H', 'Hint')]
-    drawPanel(930, 450, 310, 178, CARD_COLOR)
+    drawPanel(930, 450, 310, 156, CARD_COLOR)
     text('GRADING SHORTCUTS', 946, 470, 10, YELLOW, LABEL_FONT, 'left')
     for i in range(len(shortcuts)):
         key, action = shortcuts[i]
@@ -256,10 +265,12 @@ def drawShortcuts():
         text(action, 1010, 498 + i * 22, 15, DIM, FONT, 'left')
 
 
+# co-written with ai
 def drawIntro(app):
     drawImage(IMAGES + 'intro.png', 0, 0, width=app.width, height=app.height)
 
 
+# co-written with ai
 def drawReport(app):
     result = app.result
     drawRect(0, 0, app.width, app.height, fill=rgb(8, 9, 13), opacity=80)
@@ -303,6 +314,7 @@ def drawReport(app):
         drawFinalCash(app)
 
 
+# co-written with ai
 def drawLeaderboard(app):
     text('LEADERBOARD', 136, 210, 10, DIM, LABEL_FONT, 'left')
     if endless(app):
@@ -328,6 +340,7 @@ def drawLeaderboard(app):
             text(f'${score}', 600, y, 24, color, align='right')
 
 
+# co-written with ai
 def drawSurvival(app):
     result = app.result
     text('YOU SURVIVED', 906, 170, 11, DIM, LABEL_FONT)
@@ -338,6 +351,7 @@ def drawSurvival(app):
     text(f'BEST COMBO {result["top"]} IN A ROW', 906, 410, 11, YELLOW, LABEL_FONT)
 
 
+# co-written with ai
 def drawFinalCash(app):
     result = app.result
     earned = result['earned']

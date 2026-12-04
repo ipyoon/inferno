@@ -4,6 +4,7 @@ from screens import *
 #AI data center simulation game; resource management and optimization :)
 
 
+#independently written
 def onAppStart(app):
     app.setMaxShapeCount(8000)
     app.stepsPerSecond = STEPS_PER_SECOND
@@ -21,6 +22,7 @@ def onAppStart(app):
     app.screen = 'map'
 
 
+# co-written with ai
 def onMouseMove(app, mouseX, mouseY):
     app.mouseX = mouseX
     app.mouseY = mouseY
@@ -32,6 +34,7 @@ def onMouseMove(app, mouseX, mouseY):
         app.hoverTile = None
 
 
+# co-written with ai
 def onMousePress(app, mouseX, mouseY):
     if app.screen == 'map':
         for i in range(len(LEVELS)):
@@ -78,6 +81,7 @@ def onMousePress(app, mouseX, mouseY):
                 app.preview[server] = predict(app.sim, app.dragged, server)
 
 
+# co-written with ai
 def onMouseDrag(app, mouseX, mouseY):
     onMouseMove(app, mouseX, mouseY)
     if app.dragged != None:
@@ -85,6 +89,7 @@ def onMouseDrag(app, mouseX, mouseY):
         app.dragY = mouseY
 
 
+# co-written with ai
 def onMouseRelease(app, mouseX, mouseY):
     if app.dragged != None:
         server = serverAt(app, mouseX, mouseY)
@@ -98,6 +103,7 @@ def onMouseRelease(app, mouseX, mouseY):
         app.dragged = None
 
 
+# co-written with ai
 def onKeyPress(app, key):
     if key in ['1', '2', '3', '4']:
         startLevel(app, int(key) - 1)
@@ -130,10 +136,8 @@ def onKeyPress(app, key):
         name, price, info = POWERS[0]
         usePower(app, name, price)
 
-    elif key == 'c':
-        app.spent -= 100
 
-
+# co-written with ai
 def onStep(app):
     app.clock += 1 / STEPS_PER_SECOND
     sim = app.sim
@@ -159,6 +163,7 @@ def onStep(app):
         app.cardPos[request.rid] = y + (cardY(i) - y) * 0.25
 
 
+# co-written with ai
 def redrawAll(app):
     if app.screen == 'map':
         drawMap(app)

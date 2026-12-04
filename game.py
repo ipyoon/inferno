@@ -3,12 +3,14 @@ from graphics import *
 import random
 
 
+# co-written with ai
 def powerList(app):
     if endless(app):
         return POWERS[1:]
     return POWERS[:4]
 
 
+# co-written with ai
 def powerAt(app, x, y):
     powers = powerList(app)
     for i in range(len(powers)):
@@ -17,10 +19,12 @@ def powerAt(app, x, y):
     return None
 
 
+# co-written with ai
 def active(app, name):
     return app.clock < app.until.get(name, -9)
 
 
+# co-written with ai
 def usePower(app, name, price):
     sim = app.sim
     if price > cash(app):
@@ -43,30 +47,36 @@ def usePower(app, name, price):
             app.until[name] = app.clock + POWER_TIME
 
 
+# co-written with ai
 def note(app, tag, message):
     app.noteTag = tag
     app.noteText = message
     app.noteAt = app.clock
 
 
+# co-written with ai
 def endless(app):
     return LEVELS[app.level]['jobs'] == None
 
 
+# co-written with ai
 def cash(app):
     return LEVELS[app.level]['cash'] - app.spent + earnings(app.sim)
 
 
+# co-written with ai
 def openLevel(app, level):
     startLevel(app, level)
     if level == 0:
         app.screen = 'intro'
 
 
+# co-written with ai
 def lastLevel(app):
     return app.level == len(LEVELS) - 1
 
 
+# co-written with ai
 def reportButtons(app):
     buttons = [('RETRY', 136, 132), ('HOME', 282, 120)]
     if not lastLevel(app):
@@ -74,6 +84,7 @@ def reportButtons(app):
     return buttons
 
 
+# co-written with ai
 def endlessData():
     rng = random.Random(112)
     sizes = [6, 8, 10, 12, 16, 20, 24, 32, 40, 52]
@@ -90,6 +101,7 @@ def endlessData():
     return data
 
 
+# co-written with ai
 def requestData(level):
     jobs = LEVELS[level]['jobs']
     if jobs == None:
@@ -101,6 +113,7 @@ def requestData(level):
     return data
 
 
+# self-written
 def startLevel(app, level):
     app.sim = newSimulation(level)
     app.level = level
@@ -136,10 +149,12 @@ def startLevel(app, level):
     moveArrived(app.sim)
 
 
+# co-written with ai
 def lives(app):
     return LIVES + app.extraLives - len(app.sim.dropped)
 
 
+# co-written with ai
 def over(sim, level, extraLives=0):
     if isFinished(sim):
         return True
@@ -148,6 +163,7 @@ def over(sim, level, extraLives=0):
     return False
 
 
+# co-written with ai
 def newSimulation(level):
     servers = []
     for data in LEVELS[level]['servers']:
@@ -158,6 +174,7 @@ def newSimulation(level):
     return Simulation(servers, requests)
 
 
+# co-written with ai
 def replay(app, policy):
     sim = newSimulation(app.level)
     sim.policy = policy
@@ -168,10 +185,12 @@ def replay(app, policy):
     return sim
 
 
+# co-written with ai
 def rowScore(row):
     return row[1]
 
 
+# co-written with ai
 def finishLevel(app):
     sim = app.sim
     target = LEVELS[app.level]['goal']
@@ -227,6 +246,7 @@ def finishLevel(app):
     app.best[app.level] = max(app.best[app.level], stars)
 
 
+# co-written with ai
 def finishEndless(app):
     sim = app.sim
     board = [('YOU', sim.time, len(sim.finished))]
@@ -254,6 +274,7 @@ def finishEndless(app):
                   'board': sorted(board, key=rowScore, reverse=True)}
 
 
+# co-written with ai
 def runStep(app):
     sim = app.sim
     dt = TIME_SCALE / STEPS_PER_SECOND
@@ -302,6 +323,7 @@ def runStep(app):
             finishLevel(app)
 
 
+# co-written with ai
 def giveHint(app, price):
     app.hintServer = None
     if app.hinted:
@@ -317,16 +339,19 @@ def giveHint(app, price):
         note(app, 'HINT', f'The solver would send R{request.rid} to GPU-{choice + 1}.')
 
 
+# co-written with ai
 def popup(app, x, y, label, color):
     app.popups.append((x, y, label, color, app.clock))
 
 
+# co-written with ai
 def addSmoke(app, server):
     x, y = toScreen(server.col + random.random() * 0.4 - 0.2,
                     server.row + random.random() * 0.4 - 0.2, serverHeight(server))
     app.smoke.append((x, y, app.clock, random.random() * 12 - 6, random.choice([4, 6, 8])))
 
 
+# co-written with ai
 def removeOldEffects(app):
     smoke = []
     for puff in app.smoke:
@@ -343,6 +368,7 @@ def removeOldEffects(app):
     app.popups = popups
 
 
+# co-written with ai
 def nothingPlaced(sim):
     for request in sim.requests:
         if request.server != None:
@@ -350,6 +376,7 @@ def nothingPlaced(sim):
     return True
 
 
+# co-written with ai
 def frozen(app):
     if app.level > 0:
         return app.clock - app.startAt < 2

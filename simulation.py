@@ -4,6 +4,7 @@ import math
 
 
 class Request:
+    # co-written with ai
     def __init__(self, rid, memory, work, arrival, deadline, kind):
         self.rid = rid
         self.memory = memory
@@ -16,11 +17,13 @@ class Request:
         self.server = None
         self.assignedAt = None
 
+    # ai-assisted implementation based on my design
     def isLate(self):
         return self.finishTime != None and self.finishTime > self.deadline
 
 
 class Server:
+    # ai-assisted implementation based on my design
     def __init__(self, col, row, capacity, speed):
         self.col = col
         self.row = row
@@ -29,23 +32,28 @@ class Server:
         self.waiting = []
         self.running = []
 
+    # ai-assisted implementation based on my design
     def usedMemory(self):
         total = 0
         for request in self.running:
             total += request.memory
         return total
 
+    # ai-assisted implementation based on my design
     def freeMemory(self):
         return self.capacity - self.usedMemory()
 
+    # co-written with ai
     def hotAt(self):
         return math.ceil(HOT_LEVEL * self.capacity)
 
+    # co-written with ai
     def isHot(self):
         return self.usedMemory() >= self.hotAt()
 
 
 class Simulation:
+    # co-written with ai
     def __init__(self, servers, requests):
         self.time = 0
         self.servers = servers
@@ -59,6 +67,7 @@ class Simulation:
         self.nextPlace = 0
 
 
+# co-written with ai
 def moveArrived(sim):
     for request in sim.future[:]:
         if request.arrival <= sim.time:
@@ -71,6 +80,7 @@ def moveArrived(sim):
             sim.dropped.append(request)
 
 
+# co-written with ai
 def assign(sim, request, server):
     if request not in sim.incoming:
         return False
@@ -85,6 +95,7 @@ def assign(sim, request, server):
     return True
 
 
+# ai-assisted implementation based on my design
 def startWaiting(server):
     while server.waiting:
         request = server.waiting[0]
@@ -96,6 +107,7 @@ def startWaiting(server):
         server.running.append(request)
 
 
+# co-written with ai
 def advanceRunning(server, sim, dt):
     speed = server.speed
     if server.isHot():
@@ -111,6 +123,7 @@ def advanceRunning(server, sim, dt):
             sim.finished.append(request)
 
 
+# co-written with ai
 def step(sim, dt):
     sim.time += dt
     moveArrived(sim)
@@ -126,6 +139,7 @@ def step(sim, dt):
         startWaiting(server)
 
 
+# ai-assisted implementation based on my design
 def lateCount(sim):
     total = 0
     for request in sim.finished:
@@ -134,6 +148,7 @@ def lateCount(sim):
     return total
 
 
+# co-written with ai
 def isFinished(sim):
     if len(sim.future) > 0 or len(sim.incoming) > 0:
         return False
@@ -145,6 +160,7 @@ def isFinished(sim):
     return True
 
 
+# co-written with ai
 def pay(request):
     value = 5 + request.memory // 4
     if request.isLate():
@@ -152,16 +168,19 @@ def pay(request):
     return value
 
 
+# co-written with ai
 def combo(streak):
     return min(1 + streak // 3, 3)
 
 
+# co-written with ai
 def endTime(request):
     if request.finishTime == None:
         return request.deadline
     return request.finishTime
 
 
+# co-written with ai
 def tally(sim):
     total = 0
     streak = 0
@@ -186,11 +205,13 @@ def tally(sim):
     return total, streak, top
 
 
+# co-written with ai
 def earnings(sim):
     total, streak, top = tally(sim)
     return total
 
 
+# co-written with ai
 def predict(sim, request, server):
     if request.memory > server.capacity:
         return 'NO ROOM', RED
@@ -219,22 +240,27 @@ def predict(sim, request, server):
 
 # scheduling
 
+# ai-assisted implementation based on my design
 def fcfsKey(request):
     return request.arrival
 
 
+# ai-assisted implementation based on my design
 def sjfKey(request):
     return request.work
 
 
+# ai-assisted implementation based on my design
 def edfKey(request):
     return request.deadline
 
 
+# co-written with ai
 def memoryKey(request):
     return -request.memory
 
 
+# co-written with ai
 def pickNext(sim):
     if sim.policy == 'FCFS':
         key = fcfsKey
@@ -247,6 +273,7 @@ def pickNext(sim):
     return min(sim.incoming, key=key)
 
 
+# co-written with ai
 def waitingMemory(server):
     total = 0
     for request in server.waiting:
@@ -254,6 +281,7 @@ def waitingMemory(server):
     return total
 
 
+# co-written with ai
 def better(policy, server, best):
     if policy == 'FCFS':
         return False
@@ -264,6 +292,7 @@ def better(policy, server, best):
     return server.freeMemory() > best.freeMemory()
 
 
+# co-written with ai
 def autoPlace(sim):
     if not sim.incoming or sim.time < sim.nextPlace:
         return

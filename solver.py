@@ -1,6 +1,7 @@
 from simulation import *
 
 
+# co-written with ai
 def planLate(serverData, requestData, plan):
     servers = []
     for data in serverData:
@@ -18,12 +19,14 @@ def planLate(serverData, requestData, plan):
     return lateCount(sim)
 
 
+# co-written with ai
 def solve(serverData, requestData):
     best = {'late': len(requestData) + 1, 'plan': [], 'tried': 0}
     search(serverData, requestData, [], best)
     return best['plan']
 
 
+# co-written with ai
 def search(serverData, requestData, plan, best):
     rid, memory, work, arrival, deadline, kind = requestData[len(plan)]
     for i in range(len(serverData)):
