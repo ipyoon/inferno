@@ -223,7 +223,7 @@ def drawMap(app):
     drawLabel('INFERNO', 648, 228, fill=INK, size=120, font=FONT, bold=True)
     drawLabel('INFERNO', 640, 220, fill=TEXT_COLOR, size=120, font=FONT, bold=True)
     drawRect(440, 282, 400, 8, fill=YELLOW)
-    text('You run the data center. Every request has a deadline.', 640, 328, 24, DIM, FONT)
+    text('Welcome to your data center!', 640, 328, 24, DIM, FONT)
     text('Drag jobs onto servers. On-time jobs earn cash for power-ups.', 640, 372, 18,
          font=FONT)
     if app.record > 0:
