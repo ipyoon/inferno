@@ -22,7 +22,7 @@ def planLate(serverData, requestData, plan):
 
 # co-written with ai
 def solve(serverData, requestData):  # (list of server tuples, list of request tuples)
-    best = {'late': len(requestData) + 1, 'plan': [], 'tried': 0}  # (fewest late jobs so far, the plan that got it, how many placements tried)
+    best = {'late': len(requestData) + 1, 'plan': [], 'tried': 0}  # len(requestData) =  total number of requests in the level
     search(serverData, requestData, [], best)  # start with an empty plan
     return best['plan']  # server index for each request
 
