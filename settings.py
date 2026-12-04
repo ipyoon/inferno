@@ -22,7 +22,7 @@ HOT_SPEED = 0.5
 WALK_COST = 5
 LIVES = 3
 
-POWER_TIME = 5
+POWER_TIME = 5 #how long temporary power-ups remain active
 POWERS = [('HINT', 10, 'Shows where the solver would send the next job. Once per shift.'),
           ('SLOW TIME', 20, 'Time runs at half speed for 5 seconds.'),
           ('+3 SEC', 20, 'Every waiting job gets 3 more seconds before it leaves.'),
@@ -42,7 +42,7 @@ MAX_CARDS = 9
 CARD_COLOR = rgb(28, 29, 37)
 TEXT_COLOR = rgb(236, 230, 214)
 
-POLICIES = ['FCFS', 'SJF', 'EDF', 'Mem-Fit']
+POLICIES = ['FCFS', 'SJF', 'EDF', 'Mem-Fit'] #First Come First Served, Shortest Job First, Earliest Deadline First, Memory Fit
 INACTIVE_COLOR = rgb(36, 38, 47)
 
 INK = rgb(11, 12, 17)
@@ -62,8 +62,8 @@ KIND_COLOR = {'Chatbot': TEAL, 'Code gen': VIOLET, 'Translate': GREEN, 'Image': 
               'Research': PINK}
 KIND_SHAPE = {'Chatbot': 'circle', 'Code gen': 'square', 'Translate': 'triangle',
               'Image': 'diamond', 'Research': 'hex'}
-LANE_ROW = 3
-INGRESS = (-3.2, LANE_ROW)
+LANE_ROW = 3 #exempt code
+INGRESS = (-3.2, LANE_ROW) #exempt code
 
 # servers: (column, row, memory GB, speed)
 # jobs: (memory GB, work, arrives at, seconds to finish, kind)
