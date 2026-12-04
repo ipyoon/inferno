@@ -64,6 +64,7 @@ def cash(app):
     return LEVELS[app.level]['cash'] - app.spent + earnings(app.sim)
 
 
+# exempt code
 # co-written with ai
 def openLevel(app, level):
     startLevel(app, level)
@@ -76,7 +77,8 @@ def lastLevel(app):
     return app.level == len(LEVELS) - 1
 
 
-# co-written with ai
+# exempt code
+#  co-written with ai
 def reportButtons(app):
     buttons = [('RETRY', 136, 132), ('HOME', 282, 120)]
     if not lastLevel(app):
@@ -191,6 +193,7 @@ def rowScore(row):
     return row[1]
 
 
+# exempt code
 # co-written with ai
 def finishLevel(app):
     sim = app.sim
