@@ -383,6 +383,7 @@ def nothingPlaced(sim):
     return True
 
 
+# exempt code
 # co-written with ai
 def frozen(app):
     if app.level > 0:
