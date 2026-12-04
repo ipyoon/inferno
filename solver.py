@@ -28,7 +28,7 @@ def solve(serverData, requestData):  # (list of server tuples, list of request t
 
 
 # co-written with ai
-# best plan = whichever assignment plan produces the fewest late jobs
+# best plan = whichever assignment plan produces the fewest late jobs (plan a LIST!)
 def search(serverData, requestData, plan, best): 
     rid, memory, work, arrival, deadline, kind = requestData[len(plan)] #gets the next unassigned request
     for i in range(len(serverData)):  # try putting it on each server
