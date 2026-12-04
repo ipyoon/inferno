@@ -69,8 +69,8 @@ INGRESS = (-3.2, LANE_ROW)
 # jobs: (memory GB, work, arrives at, seconds to finish, kind)
 LEVELS = [
     {'name': 'FIRST DEPLOY', 'goal': 50, 'cash': 0,
-     'servers': [(1, 1, 24, 5), (5, 1, 48, 8)],
-     'jobs': [(8, 10, 0, 8, 'Chatbot'),
+     'servers': [(1, 1, 24, 5), (5, 1, 48, 8)], #col, row, memory capacity, speed
+     'jobs': [(8, 10, 0, 8, 'Chatbot'), #memory requirement, workload, arrival time, deadline allowance
               (40, 20, 0.5, 12, 'Image'),
               (10, 10, 1, 8, 'Code gen'),
               (12, 12, 4, 4, 'Translate')]},
