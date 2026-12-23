@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="images/screenshots/endless.png" alt="The Endless level in INFERNO, with AI requests waiting on the left and four GPU servers on an isometric floor" width="100%">
-</p>
-
 <h1 align="center">INFERNO</h1>
 
 <p align="center">
